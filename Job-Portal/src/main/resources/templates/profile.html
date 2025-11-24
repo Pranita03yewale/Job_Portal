@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="profile-container">
+        <div class="profile-card">
+            <div class="profile-header">
+               
+                 <h2>Welcome, <span id="username"></span>!</h2>
+      
+                <p id="job-title"></p>
+                <button id="editProfileBtn">Edit Profile</button>
+            </div>
+
+            <div class="profile-section">
+                <label>Email:</label>
+                  <p><span id="email"></span></p>
+            </div>
+
+            <div class="profile-section">
+                <label>Location:</label>
+                <input type="text" id="location" value=" " disabled>
+            </div>
+
+            <div class="profile-section">
+                <label>About Me:</label>
+                <textarea id="about" disabled> </textarea>
+            </div>
+
+            <div class="profile-section">
+                <label>Skills:</label>
+                <div class="skills-list" id="skills-list">
+                    <!-- Clickable skill chips -->
+                </div><br>
+                <input type="text" id="custom-skill" placeholder="Add new skill">
+                <button onclick="addCustomSkill()">Add</button>
+            </div>
+
+            <div class="profile-section">
+                <label>Certifications:</label>
+                <ul id="certifications-list">
+                    <li></li>
+                </ul>
+                <input type="text" id="new-cert" placeholder="Add Certification">
+                <button onclick="addCertification()">Add</button>
+            </div>
+
+            <button id="saveProfileBtn" style="display: none;">Save Profile</button>
+        </div>
+    </div>
+
+    <script src="js/profile.js"></script>
+</body>
+</html>

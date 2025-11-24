@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - JobHook</title>
+    <style>
+        /* CSS styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #333;
+        }
+
+        .container {
+            width: 400px;
+            padding: 40px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+            border-radius: 8px;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 2em;
+            color: #f0a500;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            text-align: center;
+            font-size: 1em;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 10px;
+            background-color: #f0a500;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .signup-link {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .signup-link a {
+            color: #f0a500;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">⚓ JobHook</div>
+        <p class="tagline">Find the job made for you</p>
+        <h2>Login</h2>
+        <form action="/logedin" method="POST">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Your email" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="Your password" required>
+
+            <button type="submit">Log In</button>
+        </form>
+        <p class="signup-link">Don't have an account? <a href="/singup">Sign Up</a></p>
+        
+        
+        <p id="logoutMessage" style="color: green; display: none;">You have been logged out successfully.</p>
+        
+        <p style="color: red;" th:if="${error}" th:text="${error}"></p>
+        <p style="color: blue;" th:if="${message}"  th:text="${message}"></p>
+    </div>
+    
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Check if logout parameter is in URL
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has("logout")) {
+            document.getElementById("logoutMessage").style.display = "block";
+        }
+    });
+</script>
+    
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - JobHook</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.5.1/sockjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+    
+    <th:block th:insert="navbar.html"></th:block>
+    <style>
+        /* General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('/image/background.jpeg'); /* Background image */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Smooth Fade-in Effect */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+        }
+
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Welcome Section */
+        .dashboard-container {
+            width: 80%;
+            margin-top: 120px;
+            text-align: center;
+        }
+
+        .welcome-section {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        /* Profile Picture - Round with Glow */
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #f0a500;
+            box-shadow: 0px 0px 15px rgba(240, 165, 0, 0.6);
+            transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.1);
+            box-shadow: 0px 0px 20px rgba(240, 165, 0, 0.9);
+        }
+
+        /* Welcome Text - Color & Animation */
+        .welcome-text {
+            font-size: 2.0em;
+            font-weight: bold;
+            color: black;
+            animation: fadeIn 1s ease-in-out, textGlow 2s infinite alternate;
+        }
+
+        /* Description Text */
+        .description {
+            font-size: 1.4em;
+            color: blue;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+		
+		/* Job Search Section */
+.section {
+    margin-top: 20px;
+    background: linear-gradient(135deg, #1a1a1a, #333);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+    color: white;
+    transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+}
+
+.section:hover {
+    transform: scale(1.05);
+    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Search input fields */
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    margin: 5px 0;
+    border: 2px solid #f0a500;
+    border-radius: 25px;
+    background: #fff;
+    color: #333;
+    font-size: 1rem;
+    box-shadow: 2px 2px 10px rgba(240, 165, 0, 0.2);
+    transition: all 0.3s ease-in-out;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    box-shadow: 2px 2px 12px rgba(240, 165, 0, 0.8);
+}
+
+/* Search button */
+button {
+    background: #f0a500;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 1.2rem;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 2px 2px 10px rgba(240, 165, 0, 0.2);
+}
+
+button:hover {
+    background: #ffbb33;
+    box-shadow: 0px 0px 10px rgba(255, 165, 0, 0.8);
+}
+
+/* Job Row */
+.job-row {
+    background: #222;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease-in-out;
+}
+
+.job-row:hover {
+    transform: scale(1.02);
+}
+
+/* Job Title */
+.job-row h3 {
+    color: #f0a500;
+    margin-bottom: 5px;
+}
+
+/* Job Details */
+.job-row p {
+    color: #ccc;
+    margin: 2px 0;
+}
+
+/* Job Link */
+.job-row a {
+    color: #ffbb33;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.job-row a:hover {
+    text-decoration: underline;
+}
+        /* Job title styling */
+        .job-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+        }
+		
+    </style>
+</head>
+<body>
+
+    <!-- Dashboard Section -->
+    <div class="dashboard-container">
+        <div class="welcome-section fade-in">
+            <img src="/image/profile pic.jpg" alt="Profile Picture" class="profile-pic">
+            <h1 class="welcome-text">Welcome, <span th:text="${username}"></span>!</h1>
+            <p class="description">Your job search journey starts here.</p>
+        </div>
+    </div>
+    
+    <!-- Job Search Section -->
+        <div class="section fade-in">
+            <h2>Job Search</h2>
+            <p>Find your next opportunity by entering keywords below.</p>
+          <form action="/jobs/search" method="GET">
+    <input type="text" name="query" placeholder="Enter job title"/>
+    <input type="text" name="location" placeholder="Enter location"/>
+    <button type="submit">Search</button>
+</form>
+
+<div th:if="${jobs}">
+    <th:block th:each="job:${jobs}">
+        <div class="job-row">
+            <h3 th:text="${job.title}"></h3>
+            <p th:text="${job.company}"></p>
+            <p th:text="${job.location}"></p>
+            <a th:href="@{/job-details-apply/{id}(id=${job.id})}" target="_blank">View Details</a>
+        </div>
+    </th:block>
+</div>
+
+        <!-- Search Results Section -->
+        <div class="box mt-3">
+            <label class="large-label px-3 mb-3">Search Results</label>
+            <th:block th:each="jobPost:${jobPost}">
+                <a th:href="@{/job-details-apply/{id}(id=${jobPost.jobPostId})}" style="text-decoration:none; color:black;">
+                    <div onclick="window.location='/job-details-apply/{id}(id=${jobPost.jobPostId})'" class="job-row">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <label class="job-title text-left">
+                                    [[${jobPost.jobTitle}]]
+                                </label>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <label th:text="${jobPost.jobLocationId.city+', '+ jobPost.jobLocationId.state}">City State</label>
+                            </div>
+                            <div class="col-md-4 text-right">
+                                <label th:text="@{${jobPost.jobCompanyId.name}}">Recruiter Company Name</label>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </th:block>
+        </div>
+    </div>
+    <!-- Footer -->
+    <footer class="footer fade-in">
+        <p>&copy; 2025 JobHook. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Fade-in Effect -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const elements = document.querySelectorAll(".fade-in");
+            elements.forEach((el) => el.classList.add("show"));
+        });
+    </script>
+    
+    <script>
+        function logoutUser() {
+            // Clear session and redirect to login page
+            window.location.href = "/logout";
+        }
+    </script>
+
+</body>
+</html>
